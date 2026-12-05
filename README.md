@@ -1,80 +1,86 @@
-<p align="center">
-  <img src="logo.png" width="300" alt="CropWise Logo">
-</p>
+<div align="center">
 
-<h1 align="center">
-  <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=30&pause=1000&color=10B981&center=true&vCenter=true&width=435&lines=CropWise+AI;Precision+Agriculture;By+Issac+Moses;Anime+Theme+Protocol" alt="Typing SVG" /></a>
-</h1>
+<img src="logo.png" width="220" alt="CropWise">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status Badge">
-  <img src="https://img.shields.io/badge/AI-Gemini%20Pro-blue?style=for-the-badge" alt="AI Badge">
-  <img src="https://img.shields.io/badge/Theme-Anime-ff69b4?style=for-the-badge" alt="Theme Badge">
-</p>
+# CropWise — Precision Agriculture
 
----
+**Soil parameters in, ranked crop recommendations out — powered by Google Gemini.**
 
-## 🌟 Overview
+</div>
 
-**CropWise** is an AI-powered soil analysis protocol designed for maximum agricultural efficiency. It leverages advanced soil parameter analysis and Google's Gemini AI to provide intelligent crop recommendations tailored to specific environmental conditions.
+![CropWise](docs/screenshot.png)
 
-> [!IMPORTANT]
-> This edition is themed with a custom **Anime aesthetic** (Sakura Rain) and optimized with high-performance algorithms for sustainable farming.
+## Overview
 
-## ✨ Key Features
+CropWise reads seven soil and climate measurements — nitrogen, phosphorus,
+potassium, pH, moisture, soil type, temperature and rainfall — and asks Gemini to
+recommend the crops that will actually thrive in those conditions, with a
+suitability ranking and the reasoning behind each pick.
 
-- 🧬 **Complex Soil Analysis**: Monitors Nitrogen (N), Phosphorus (P), Potassium (K), pH, Moisture, Temperature, and Rainfall.
-- 🤖 **Gemini AI Integration**: Provides top-tier crop recommendations with suitability rankings and water requirements.
-- 🌸 **Anime Theme Engine**: Features a unique "Sakura petals rain" animation and a sleek dark mono-chrome dashboard.
-- 📱 **Responsive Protocol**: Fully optimized for mobile, tablet, and desktop interfaces.
+Built as a single-page app with no framework and no build step. The interface uses
+a dark "sakura" anime aesthetic: falling petals, a serif display face, and a
+brutalist form grid.
 
-## 🛠️ Technology Stack
+![Parameter input](docs/screenshot-form.png)
 
-<p align="left">
-  <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white" alt="Gemini AI">
-</p>
+## Features
 
-## � Deployment & Usage
+- **Seven-parameter soil profile** — N, P, K, pH, moisture, soil type, plus
+  temperature and rainfall.
+- **Gemini-powered recommendations** — ranked crops with suitability scores and
+  a short agronomic rationale.
+- **Input validation** — each field is range-checked (e.g. pH 3.5–9.5) before the
+  request is sent.
+- **Animated UI** — canvas petal fall, scroll reveals, no runtime dependencies.
 
-### Local Execution
+## Tech Stack
 
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/Issac-Moses/Crop-Wise.git
-   ```
-2. **Launch Application**
-   - Open `index.html` directly in your browser.
-   - Recommended: Use **Live Server** or a local Python server.
-   ```bash
-   python -m http.server 8000
-   ```
+| Layer | Choice |
+| --- | --- |
+| Markup | HTML5 |
+| Styling | Hand-written CSS3 |
+| Logic | Vanilla JavaScript (ES6+) |
+| AI | Google Gemini (`gemini-1.5-flash`) |
 
-### Protocol Guidelines
-1. Fill in the required **Nutrient** and **Property** fields.
-2. Select the specific **Soil Type** from the dropdown menu.
-3. Click **INITIATE ANALYSIS** to trigger the AI processing unit.
+## Getting Started
 
-## 📊 Soil Parameter Matrix
+```bash
+git clone https://github.com/Issac-Moses/Crop-Wise.git
+cd Crop-Wise
+python -m http.server 8124
+```
 
-| Nutrient/Property | Operational Range | Unit |
-| :--- | :--- | :--- |
-| **Nitrogen (N)** | 0 - 140 | kg/ha |
-| **Phosphorus (P)** | 5 - 145 | kg/ha |
-| **Potassium (K)** | 5 - 205 | kg/ha |
-| **pH Level** | 3.5 - 9.5 | pH |
-| **Temperature** | 8 - 45 | °C |
-| **Rainfall** | 20 - 300 | mm |
+Open <http://127.0.0.1:8124>.
 
-## 🎨 System Design
+### API Key
 
-The application follows the **CropWise Protocol v2.0**, emphasizing a minimalist yet powerful interface. The glassmorphism elements combined with the anime-inspired animations create a premium user experience that stands out from traditional agricultural tools.
+CropWise calls Gemini directly from the browser, so it needs your own key. Get one
+free at [Google AI Studio](https://aistudio.google.com/app/apikey), then set it in
+`app.js`:
 
----
+```js
+// app.js, near the top
+const API_KEY = 'your-gemini-api-key';
+```
 
-<p align="center">
-  <b>System Design by ℐ𝒮𝒮𝒜𝒞 ℳ𝒪𝒮ℰ𝒮</b><br>
-  <i>Built with ❤️ for sustainable agriculture</i>
-</p>
+Without a key the interface loads and validates normally, but the analysis call
+will fail.
+
+> Because the key is used client-side, it is visible to anyone using the page.
+> Restrict the key to this site in Google Cloud Console, and never commit a real
+> production key.
+
+## Project Structure
+
+```
+Crop-Wise/
+├── index.html       # Hero, parameter form, results panel
+├── styles.css       # Sakura / ronin theme, petal animation
+├── app.js           # Validation, Gemini call, result rendering
+├── logo.png
+└── docs/            # Screenshots
+```
+
+## License
+
+MIT © Issac Moses D
